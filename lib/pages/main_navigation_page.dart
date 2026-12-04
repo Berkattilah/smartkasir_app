@@ -1,7 +1,10 @@
+// Mengimpor pustaka dasar antarmuka Flutter Material
 import 'package:flutter/material.dart';
 
-import 'dashboard_page.dart';
-import 'profil_toko_page.dart';
+import 'dashboard_page.dart'; // Tab 0: Beranda & Katalog Produk (M11)
+import 'transaksi_pos_page.dart'; // Tab 1: Kasir POS (M14)
+import 'riwayat_transaksi_page.dart'; // Tab 2: Riwayat & Omzet (M14)
+import 'profil_toko_page.dart'; // Tab 3: Profil Toko, Staf & CRM (M12)
 
 class MainNavigationPage extends StatefulWidget {
   const MainNavigationPage({super.key});
@@ -11,22 +14,14 @@ class MainNavigationPage extends StatefulWidget {
 }
 
 class _MainNavigationPageState extends State<MainNavigationPage> {
+  // Indeks tab aktif (default: 0 = Beranda)
   int _currentIndex = 0;
 
+  // Daftar 4 layar menu utama (100% aktif)
   final List<Widget> _pages = [
     const DashboardPage(),
-    const Center(
-      child: Text(
-        'Menu 2: Transaksi Kasir POS (Modul M14)',
-        style: TextStyle(fontSize: 16),
-      ),
-    ),
-    const Center(
-      child: Text(
-        'Menu 3: Riwayat Penjualan & Laporan (Modul M14)',
-        style: TextStyle(fontSize: 16),
-      ),
-    ),
+    const TransaksiPosPage(),
+    const RiwayatTransaksiPage(),
     const ProfilTokoPage(),
   ];
 
@@ -46,19 +41,13 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
         ),
         child: BottomNavigationBar(
           currentIndex: _currentIndex,
-          onTap: (index) {
-            setState(() {
-              _currentIndex = index;
-            });
-          },
+          onTap: (index) => setState(() => _currentIndex = index),
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.white,
           selectedItemColor: const Color(0xFF1E3A8A),
           unselectedItemColor: Colors.grey.shade500,
-          selectedLabelStyle: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 11,
-          ),
+          selectedLabelStyle:
+              const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
           unselectedLabelStyle: const TextStyle(fontSize: 10),
           items: const [
             BottomNavigationBarItem(
